@@ -45,6 +45,12 @@ const playback = document.querySelector("#play");
 const angleButton = document.querySelector("#angle");
 const coordinates = document.querySelector("#coordinates");
 const end = Number(slider.max);
+const stage = document.querySelector("#plotclock-stage");
+const resetView = document.querySelector("#reset-view");
+const zoomIn = document.querySelector("#zoom-in");
+const zoomOut = document.querySelector("#zoom-out");
+const view = mountPlotclock(stage, leftAxis, rightAxis);
+for (const button of [resetView, zoomIn, zoomOut]) button.hidden = !view;
 let topView = false;
 let animation = 0;
 
@@ -72,14 +78,19 @@ function joint(point, height, radius, color) {
 function draw() {
   const progress = Number(slider.value);
   const tip = strokePoint(progress);
-  const { leftJoint, rightJoint, coupler } = solve(tip);
+  const joints = solve(tip);
+  const { leftJoint, rightJoint, coupler } = joints;
+  const inkPoints = [stroke[0]];
+  for (let index = 0; index < stroke.length - 1 && index * 100 < progress; index += 1) {
+    inkPoints.push(strokePoint(Math.min(progress, (index + 1) * 100)));
+  }
+  view?.setPose(tip, joints, inkPoints);
   const parts = [
     polygon([[-3, -48], [78, -48], [78, 49], [-3, 49]], "#adc5b8", -1.5),
     polygon([[0, 0], [74, 0], [74, 47], [0, 47]], "#fffdf5")
   ];
-  for (let index = 0; index < stroke.length - 1 && index * 100 < progress; index += 1) {
-    const finish = strokePoint(Math.min(progress, (index + 1) * 100));
-    parts.push(line(stroke[index], finish, 0, 0, "#ad4d26", 3));
+  for (let index = 1; index < inkPoints.length; index += 1) {
+    parts.push(line(inkPoints[index - 1], inkPoints[index], 0, 0, "#ad4d26", 3));
   }
   for (const [x, y] of [leftAxis, rightAxis]) {
     parts.push(polygon([[x - 7, y - 5], [x + 7, y - 5], [x + 7, y + 5], [x - 7, y + 5]], "#234d80", 3));
@@ -114,12 +125,17 @@ slider.addEventListener("input", () => {
   stopPlayback();
   draw();
 });
-angleButton.addEventListener("click", () => {
-  topView = !topView;
+function chooseView(useTopView) {
+  topView = useTopView;
   angleButton.setAttribute("aria-pressed", String(topView));
   angleButton.textContent = topView ? "切换斜视" : "切换俯视";
+  view?.preset(topView);
   draw();
-});
+}
+angleButton.addEventListener("click", () => chooseView(!topView));
+resetView.addEventListener("click", () => chooseView(false));
+zoomIn.addEventListener("click", () => view?.zoom(1 / 1.16));
+zoomOut.addEventListener("click", () => view?.zoom(1.16));
 playback.addEventListener("click", () => {
   if (animation) {
     stopPlayback();

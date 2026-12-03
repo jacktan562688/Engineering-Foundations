@@ -7,6 +7,9 @@
   <meta name="theme-color" content="#173c35">
   <title>工程基础 · 课程作品集</title>
   <link rel="stylesheet" href="showcase.css">
+  <script defer src="vendor/three.js"></script>
+  <script defer src="plotclock-model.js"></script>
+  <script defer src="plotclock-view.js"></script>
   <script defer src="mechanism.js"></script>
 </head>
 <body>
@@ -14,7 +17,7 @@
     <div class="shell">
       <a class="brand" href="./index.html">重庆大学 · 工程基础</a>
       <nav aria-label="页面导航">
-        <a href="#mechanism">交互模型</a>
+        <a href="#mechanism">三维模型</a>
         <a href="#projects">项目资料</a>
         <a href="https://github.com/jacktan562688/Engineering-Foundations">GitHub</a>
       </nav>
@@ -26,24 +29,30 @@
       <p>用两只舵机定位笔尖，用按键切换 LED 的闪烁周期，再用 Python 整理重庆一年的天气数据。</p>
     </section>
     <section class="viewer" id="mechanism" aria-labelledby="mechanism-heading">
-      <div class="stage">
+      <div class="stage" id="plotclock-stage" data-renderer="diagram">
+        <canvas hidden tabindex="0" aria-label="写字小贱钟三维模型。拖动或用方向键旋转，按加减键缩放"></canvas>
         <svg viewBox="0 0 580 414" role="img" aria-labelledby="drawing-title">
           <title id="drawing-title">写字小贱钟的五连杆与 Z 字笔尖轨迹</title>
           <g id="drawing"></g>
         </svg>
-        <noscript><img src="robot.jpg" alt="写字小贱钟实物"><p>启用 JavaScript 可操作连杆模型。</p></noscript>
+        <p class="stage-hint">拖动旋转 · 点击模型后可滚轮缩放</p>
+        <p class="fallback-hint">当前显示连杆示意，可继续操作笔画和俯视。</p>
+        <noscript><img src="plotclock-preview.jpg" alt="写字小贱钟三维模型预览"><p>启用 JavaScript 可操作连杆模型。</p></noscript>
       </div>
       <div class="panel">
         <h2 id="mechanism-heading">写字小贱钟</h2>
-        <p>沿 Z 字移动笔尖，观察左右主动臂如何同步转动。模型使用提交固件的轴距和杆长。</p>
+        <p>拖动查看样机的紫色楔形底座、舵机和白色连杆。播放 Z 字可观察两根主动臂如何配合带动笔尖。</p>
         <label for="position">笔画进度</label>
         <input id="position" type="range" min="0" max="300" value="110">
         <div class="controls">
           <button type="button" id="play">播放笔画</button>
           <button type="button" id="angle" aria-pressed="false">切换俯视</button>
+          <button type="button" id="reset-view" class="model-only" hidden>复位视角</button>
+          <button type="button" id="zoom-in" class="model-only" aria-label="放大三维模型" hidden>＋</button>
+          <button type="button" id="zoom-out" class="model-only" aria-label="缩小三维模型" hidden>−</button>
         </div>
         <output for="position" id="coordinates" aria-live="off"></output>
-        <p class="detail">外形、透视和笔杆高度为示意。实物笔压、间隙与书写精度待测。</p>
+        <p class="detail">外壳和装配由实拍重建，连杆使用提交固件参数。实物笔压、间隙与书写精度待测。</p>
       </div>
     </section>
     <section class="project-section" id="projects" aria-labelledby="project-heading">
