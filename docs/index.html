@@ -3,8 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="重庆大学工程基础课程作品集，包含写字小贱钟、按键调速 LED 与重庆天气数据分析。">
+  <meta name="description" content="重庆大学工程基础作品集。查看写字小贱钟三维模型、ESP32 按键调速 LED 与重庆天气数据分析。">
   <meta name="theme-color" content="#173c35">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="工程基础 · 课程作品集">
+  <meta property="og:description" content="写字机器人三维展示、ESP32 实验与重庆天气数据分析。">
+  <meta property="og:image" content="https://jacktan562688.github.io/Engineering-Foundations/assets/portfolio-cover.jpg">
+  <meta property="og:image:width" content="1520">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="工程基础课程作品集与写字小贱钟三维模型">
   <title>工程基础 · 课程作品集</title>
   <link rel="stylesheet" href="showcase.css">
   <script defer src="vendor/three.js"></script>
@@ -13,77 +20,148 @@
   <script defer src="mechanism.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
-    <div class="shell">
-      <a class="brand" href="./index.html">重庆大学 · 工程基础</a>
-      <nav aria-label="页面导航">
-        <a href="#mechanism">三维模型</a>
-        <a href="#projects">项目资料</a>
-        <a href="https://github.com/jacktan562688/Engineering-Foundations">GitHub</a>
+    <div class="shell header-row">
+      <a class="brand" href="./index.html">重庆大学 <span>工程基础</span></a>
+      <nav aria-label="项目导航">
+        <a href="#mechanism">写字钟</a>
+        <a href="#led">LED</a>
+        <a href="#weather">天气</a>
+        <a href="#reproduce">复验</a>
       </nav>
     </div>
   </header>
-  <main class="shell">
-    <section class="intro" aria-labelledby="title">
-      <h1 id="title">工程基础作品集</h1>
-      <p>用两只舵机定位笔尖，用按键切换 LED 的闪烁周期，再用 Python 整理重庆一年的天气数据。</p>
-    </section>
-    <section class="viewer" id="mechanism" aria-labelledby="mechanism-heading">
-      <div class="stage" id="plotclock-stage" data-renderer="diagram">
-        <canvas hidden tabindex="0" aria-label="写字小贱钟三维模型。拖动或用方向键旋转，按加减键缩放"></canvas>
-        <svg viewBox="0 0 580 414" role="img" aria-labelledby="drawing-title">
-          <title id="drawing-title">写字小贱钟的五连杆与 Z 字笔尖轨迹</title>
-          <g id="drawing"></g>
-        </svg>
-        <p class="stage-hint">拖动旋转 · 点击模型后可滚轮缩放</p>
-        <p class="fallback-hint">当前显示连杆示意，可继续操作笔画和俯视。</p>
-        <noscript><img src="plotclock-preview.jpg" alt="写字小贱钟三维模型预览"><p>启用 JavaScript 可操作连杆模型。</p></noscript>
-      </div>
-      <div class="panel">
-        <h2 id="mechanism-heading">写字小贱钟</h2>
-        <p>拖动查看样机的紫色楔形底座、舵机和白色连杆。播放 Z 字可观察两根主动臂如何配合带动笔尖。</p>
-        <label for="position">笔画进度</label>
-        <input id="position" type="range" min="0" max="300" value="110">
-        <div class="controls">
-          <button type="button" id="play">播放笔画</button>
-          <button type="button" id="angle" aria-pressed="false">切换俯视</button>
-          <button type="button" id="reset-view" class="model-only" hidden>复位视角</button>
-          <button type="button" id="zoom-in" class="model-only" aria-label="放大三维模型" hidden>＋</button>
-          <button type="button" id="zoom-out" class="model-only" aria-label="缩小三维模型" hidden>−</button>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">工程基础<br>实践作品集</h1>
+        <p>让五连杆带着笔写字，用按键改变 LED 的闪烁节奏，再用 Python 整理重庆一年的天气记录。</p>
+        <div class="hero-links">
+          <a class="primary-link" href="#mechanism">体验三维写字钟 <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/jacktan562688/Engineering-Foundations">GitHub 仓库 <span aria-hidden="true">↗</span></a>
         </div>
-        <output for="position" id="coordinates" aria-live="off"></output>
-        <p class="detail">外壳和装配由实拍重建，连杆使用提交固件参数。实物笔压、间隙与书写精度待测。</p>
+      </div>
+      <a class="hero-visual" href="#mechanism" aria-label="查看写字小贱钟交互模型">
+        <img src="plotclock-preview.jpg" width="1040" height="674" alt="写字小贱钟的三维模型，紫色楔形底座上方是两只蓝色舵机和白色连杆，笔尖在纸面写出 Z 字" fetchpriority="high">
+      </a>
+    </section>
+
+    <section class="project project-clock" id="mechanism" aria-labelledby="mechanism-heading">
+      <div class="project-intro">
+        <div>
+          <p class="discipline">机械运动 · ESP32</p>
+          <h2 id="mechanism-heading">写字小贱钟</h2>
+        </div>
+        <p>两只舵机带动五连杆定位笔尖，第三只舵机抬笔和落笔。拖动笔画进度，可以看到两根主动臂如何同步改变角度。</p>
+      </div>
+      <div class="viewer">
+        <div class="stage" id="plotclock-stage" data-renderer="diagram">
+          <canvas hidden tabindex="0" aria-label="写字小贱钟三维模型。拖动或用方向键旋转，按加减键缩放"></canvas>
+          <svg viewBox="0 0 580 414" role="img" aria-labelledby="drawing-title">
+            <title id="drawing-title">写字小贱钟的五连杆与 Z 字笔尖轨迹</title>
+            <g id="drawing"></g>
+          </svg>
+          <p class="stage-hint">拖动旋转 · 点击模型后可用滚轮缩放</p>
+          <p class="fallback-hint">连杆示意可用笔画进度和俯视控件操作</p>
+          <noscript><img src="plotclock-preview.jpg" alt="写字小贱钟三维模型预览"><p>启用 JavaScript 可操作模型。</p></noscript>
+        </div>
+        <div class="panel">
+          <h3>播放 Z 字轨迹</h3>
+          <label for="position">笔画进度</label>
+          <input id="position" type="range" min="0" max="300" value="110">
+          <output for="position" id="coordinates" aria-live="off"></output>
+          <div class="controls">
+            <button type="button" id="play">播放笔画</button>
+            <button type="button" id="angle" aria-pressed="false">切换俯视</button>
+            <button type="button" id="reset-view" class="model-only" hidden>复位视角</button>
+            <button type="button" id="zoom-in" class="model-only" aria-label="放大三维模型" hidden>＋</button>
+            <button type="button" id="zoom-out" class="model-only" aria-label="缩小三维模型" hidden>−</button>
+          </div>
+          <p class="detail">外形按实拍近似重建。实物笔压、行程间隙和书写精度待测。</p>
+        </div>
+      </div>
+      <div class="clock-details">
+        <figure class="media clock-photo">
+          <a href="robot.jpg"><img src="robot.jpg" width="800" height="1422" alt="写字小贱钟样机，带紫色楔形底座、蓝色舵机、白色笔夹与连杆" loading="lazy"></a>
+          <figcaption>课程实物演示中的样机</figcaption>
+        </figure>
+        <div>
+          <h3>笔画如何变成舵机动作</h3>
+          <ol class="steps">
+            <li><strong>规划笔画</strong><span>将字形转为折线，再调整字组的位置与尺寸，让路径落在模型可达范围内。</span></li>
+            <li><strong>计算姿态</strong><span>根据 26 mm 轴距、35 mm 主动臂和目标坐标求关节角，再通过标定系数换算 PWM。</span></li>
+            <li><strong>按顺序执行</strong><span>动作前预检整条路径，按抬笔、空移、落笔的顺序执行。</span></li>
+          </ol>
+          <p class="evidence">提交固件的 8 项离线测试通过。网页中 Z 字的 301 个采样位置与固件运动学计算一致。</p>
+          <a href="https://github.com/jacktan562688/Engineering-Foundations/tree/main/projects/plotclock">写字钟源码与标定说明 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
-    <section class="project-section" id="projects" aria-labelledby="project-heading">
-      <h2 id="project-heading">项目资料</h2>
-      <div class="cards">
-        <article>
-          <img src="robot.jpg" alt="紫色底座上的主动臂通过白色连杆带动记号笔" loading="lazy">
-          <div class="card-copy">
-            <h3>写字小贱钟</h3>
-            <p>五连杆逆运动学、路径插补和 ESP32 三舵机控制。</p>
-            <a href="https://github.com/jacktan562688/Engineering-Foundations/tree/main/projects/plotclock">固件与复验方法</a>
-          </div>
-        </article>
-        <article>
-          <img src="led.jpg" alt="ESP32 通过两根导线连接面包板上的 LED 电路" loading="lazy">
-          <div class="card-copy">
-            <h3>按键调速 LED</h3>
-            <p>按键去抖后切换 2 秒和 0.5 秒两档闪烁周期。</p>
-            <a href="https://github.com/jacktan562688/Engineering-Foundations/tree/main/projects/led">程序与接线</a>
-          </div>
-        </article>
-        <article>
-          <img class="chart" src="weather-timeseries.png" alt="重庆近一年的逐日最高和最低温度，以及高温日分布" loading="lazy">
-          <div class="card-copy">
-            <h3>重庆天气数据分析</h3>
-            <p>从 365 条记录出发，清洗数据、统计并生成六张图。</p>
-            <a href="https://github.com/jacktan562688/Engineering-Foundations/tree/main/projects/weather">数据与复现脚本</a>
-          </div>
-        </article>
+
+    <section class="project led-story" id="led" aria-labelledby="led-heading">
+      <div class="story-copy">
+        <p class="discipline">嵌入式控制 · MicroPython</p>
+        <h2 id="led-heading">按键调速 LED</h2>
+        <p>按键稳定 30 ms 后才接受一次按下。按住不放只切换一档，松开后再次按下可切回。</p>
+        <figure class="timing" aria-labelledby="timing-caption">
+          <figcaption id="timing-caption">程序设定的亮灭周期，横向长度对应 2 秒</figcaption>
+          <div class="timing-row"><span>默认</span><strong>2 秒</strong><span class="pulse" aria-hidden="true"></span><span>亮 1 秒 / 灭 1 秒</span></div>
+          <div class="timing-row"><span>快速</span><strong>0.5 秒</strong><span class="pulse pulse-fast" aria-hidden="true"></span><span>亮 0.25 秒 / 灭 0.25 秒</span></div>
+        </figure>
+        <p class="evidence">模拟时钟检查了去抖、长按和两档切换。实物周期待仪器测量。</p>
+        <a href="https://github.com/jacktan562688/Engineering-Foundations/tree/main/projects/led">LED 接线与程序 <span aria-hidden="true">↗</span></a>
       </div>
+      <figure class="media led-photo">
+        <a href="led.jpg"><img src="led.jpg" width="760" height="590" alt="ESP32 与面包板上的 LED 和限流电阻，通过两根导线相连" loading="lazy"></a>
+        <figcaption>实物演示中的 ESP32 与面包板接线</figcaption>
+      </figure>
+    </section>
+
+    <section class="project weather-story" id="weather" aria-labelledby="weather-heading">
+      <div class="project-intro">
+        <div>
+          <p class="discipline">数据清洗 · Python</p>
+          <h2 id="weather-heading">重庆一年的天气</h2>
+        </div>
+        <p>将天气后报的 12 个月表清洗为连续逐日记录，再按月汇总并出图。覆盖 2025 年 10 月至 2026 年 9 月。</p>
+      </div>
+      <dl class="weather-facts">
+        <div><dt>逐日记录</dt><dd>365 <small>天</small></dd></div>
+        <div><dt>最高温达到 35 °C</dt><dd>52 <small>天</small></dd></div>
+        <div><dt>天气描述含降水</dt><dd>171 <small>天</small></dd></div>
+      </dl>
+      <figure class="media weather-chart">
+        <a href="weather-timeseries.png"><img src="weather-timeseries.png" width="1785" height="658" alt="逐日最高、最低温度与滑动均值折线图，夏季高温集中在七月至八月" loading="lazy"></a>
+        <figcaption>逐日气温与高温日。降水日依据天气文字记录统计，降水量未采集。</figcaption>
+      </figure>
+      <p class="evidence">从原始 CSV 离线重跑，四份输出 CSV 逐一核对，与课程提交版一致。</p>
+      <a href="https://github.com/jacktan562688/Engineering-Foundations/tree/main/projects/weather">数据、六张图与分析脚本 <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="project reproduce" id="reproduce" aria-labelledby="reproduce-heading">
+      <h2 id="reproduce-heading">在本地复验</h2>
+      <p>下载仓库后，浏览器可直接打开 <code>docs/index.html</code>。以下命令均从仓库根目录开始。</p>
+      <div class="reproduce-grid">
+        <div>
+          <h3>写字钟 · 离线测试</h3>
+          <pre><code>cd projects/plotclock/firmware
+python -B -m unittest discover -v</code></pre>
+        </div>
+        <div>
+          <h3>重庆天气 · 重新出图</h3>
+          <pre><code>cd projects/weather
+python -m pip install -r requirements.txt
+python run_all.py</code></pre>
+        </div>
+      </div>
+      <p class="detail">天气项目首次安装依赖需要联网。后续分析使用仓库里的 CSV。LED 在运行 MicroPython 的 ESP32 上运行，接线和入口见上方说明。</p>
     </section>
   </main>
+  <footer class="site-footer shell">
+    <span>重庆大学 · 工程基础课程作品集</span>
+    <a href="https://github.com/jacktan562688/Engineering-Foundations">GitHub</a>
+    <a href="vendor/THREE_LICENSE.txt">Three.js 许可</a>
+  </footer>
 </body>
 </html>
