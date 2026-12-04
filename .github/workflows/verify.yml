@@ -1,0 +1,51 @@
+name: Verify Portfolio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run plotclock offline unit tests
+        run: python -B -m unittest discover -s projects/plotclock/firmware -v
+
+      - name: Check Python scripts syntax and repository assets
+        run: |
+          python -B -m py_compile projects/weather/run_all.py projects/weather/code/clean.py projects/weather/code/analyze.py projects/weather/code/plot.py
+          python -B -c "
+          import pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path('.')
+          required = [
+              'README.md',
+              'docs/index.html',
+              'docs/showcase.css',
+              'docs/interactive.js',
+              'docs/assets/readme-hero-light.svg',
+              'docs/assets/readme-hero-dark.svg',
+              'docs/assets/section-divider.svg',
+              'projects/weather/data/weather_raw.csv',
+              'projects/weather/data/weather_clean.csv',
+              'projects/weather/data/stats.csv',
+              'projects/weather/data/stats_overall.csv',
+              'projects/weather/data/stats_season.csv',
+          ] + [f'docs/assets/weather/fig{i}_{n}.png' for i, n in [
+              (1, 'timeseries'), (2, 'monthly_mean_bar'), (3, 'box_by_month'),
+              (4, 'rain_by_month'), (5, 'temp_hist'), (6, 'overview_2x2')
+          ]]
+          missing = [p for p in required if not (root / p).is_file()]
+          assert not missing, f'Missing files: {missing}'
+          for svg in ['docs/assets/readme-hero-light.svg', 'docs/assets/readme-hero-dark.svg', 'docs/assets/section-divider.svg']:
+              ET.parse(root / svg)
+          print('All assets and SVG files verified successfully.')
+          "
