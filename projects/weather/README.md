@@ -7,10 +7,10 @@
 # 重庆一年的气温与降水日（2025-10 ~ 2026-09）
 
 <p>
-  <img src="https://img.shields.io/badge/Python_3-182f28?style=flat-square&logo=python&logoColor=d6ed92" alt="Python 3">
-  <img src="https://img.shields.io/badge/Records-365_Days-2d6a4f?style=flat-square" alt="365 Days">
-  <img src="https://img.shields.io/badge/Hot_Days_(%E2%89%A535%C2%B0C)-52_Days-b45309?style=flat-square" alt="52 Hot Days">
-  <img src="https://img.shields.io/badge/Rain_Days-171_Days_(46.8%25)-1f5140?style=flat-square" alt="171 Rain Days">
+  <img src="https://img.shields.io/badge/Python_3-e6f1fc?style=flat-square&logo=python&logoColor=0055a4" alt="Python 3">
+  <img src="https://img.shields.io/badge/Records-365_Days-0055a4?style=flat-square&labelColor=e6f1fc" alt="365 Days">
+  <img src="https://img.shields.io/badge/Hot_Days_(%E2%89%A535%C2%B0C)-52_Days-d97706?style=flat-square&labelColor=e6f1fc" alt="52 Hot Days">
+  <img src="https://img.shields.io/badge/Rain_Days-171_Days_(46.8%25)-2b7bc8?style=flat-square&labelColor=e6f1fc" alt="171 Rain Days">
 </p>
 
 从 2025 年 10 月 1 日至 2026 年 9 月 30 日，整理并清洗重庆 365 条逐日气象记录：全年最高气温达到或超过 35 °C 共 **52 天**，365 天日最高/最低温平均值为 **20.6 °C**，天气描述含降水的天数共 **171 天（46.8%）**。

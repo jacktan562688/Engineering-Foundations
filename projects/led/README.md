@@ -7,10 +7,10 @@
 # 按键调速 LED（ESP32 MicroPython）
 
 <p>
-  <img src="https://img.shields.io/badge/ESP32-182f28?style=flat-square&logo=espressif&logoColor=d6ed92" alt="ESP32">
-  <img src="https://img.shields.io/badge/MicroPython-182f28?style=flat-square&logo=micropython&logoColor=d6ed92" alt="MicroPython">
-  <img src="https://img.shields.io/badge/Debounce-30_ms-2d6a4f?style=flat-square" alt="30ms Debounce">
-  <img src="https://img.shields.io/badge/Period-2.0s_%E2%86%94_0.5s-1f5140?style=flat-square" alt="2.0s to 0.5s">
+  <img src="https://img.shields.io/badge/ESP32-e6f1fc?style=flat-square&logo=espressif&logoColor=0055a4" alt="ESP32">
+  <img src="https://img.shields.io/badge/MicroPython-e6f1fc?style=flat-square&logo=micropython&logoColor=0055a4" alt="MicroPython">
+  <img src="https://img.shields.io/badge/Debounce-30_ms-0055a4?style=flat-square&labelColor=e6f1fc" alt="30ms Debounce">
+  <img src="https://img.shields.io/badge/Period-2.0s_%E2%86%94_0.5s-2b7bc8?style=flat-square&labelColor=e6f1fc" alt="2.0s to 0.5s">
 </p>
 
 ESP32 每隔半个周期翻转一次 LED 输出；按键接 `GPIO0` 与 `GND` 并启用内部上拉，`GPIO2` 经限流电阻接外部 LED。通过 5 ms 轮询 + 30 ms 稳定消抖与长按锁定逻辑，实现稳定无抖动的两档调速。

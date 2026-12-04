@@ -86,8 +86,8 @@ function draw() {
   }
   view?.setPose(tip, joints, inkPoints);
   const parts = [
-    polygon([[-3, -48], [78, -48], [78, 49], [-3, 49]], "#adc5b8", -1.5),
-    polygon([[0, 0], [74, 0], [74, 47], [0, 47]], "#fffdf5")
+    polygon([[-3, -48], [78, -48], [78, 49], [-3, 49]], "#bcd4ea", -1.5),
+    polygon([[0, 0], [74, 0], [74, 47], [0, 47]], "#f8fbff")
   ];
   for (let index = 1; index < inkPoints.length; index += 1) {
     parts.push(line(inkPoints[index - 1], inkPoints[index], 0, 0, "#ad4d26", 3));

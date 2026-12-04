@@ -7,10 +7,10 @@
 # 写字小贱钟（Five-Bar Plotclock）
 
 <p>
-  <img src="https://img.shields.io/badge/ESP32-182f28?style=flat-square&logo=espressif&logoColor=d6ed92" alt="ESP32">
-  <img src="https://img.shields.io/badge/MicroPython_%2F_Python_3-182f28?style=flat-square&logo=python&logoColor=d6ed92" alt="Python">
-  <img src="https://img.shields.io/badge/Offline_Tests-8%20Passing-2d6a4f?style=flat-square" alt="8 Tests Passing">
-  <img src="https://img.shields.io/badge/Kinematics-301%20Poses%20Synced-1f5140?style=flat-square" alt="301 Poses Synced">
+  <img src="https://img.shields.io/badge/ESP32-e6f1fc?style=flat-square&logo=espressif&logoColor=0055a4" alt="ESP32">
+  <img src="https://img.shields.io/badge/MicroPython_%2F_Python_3-e6f1fc?style=flat-square&logo=python&logoColor=0055a4" alt="Python">
+  <img src="https://img.shields.io/badge/Offline_Tests-8%20Passing-0055a4?style=flat-square&labelColor=e6f1fc" alt="8 Tests Passing">
+  <img src="https://img.shields.io/badge/Kinematics-301%20Poses%20Synced-2b7bc8?style=flat-square&labelColor=e6f1fc" alt="301 Poses Synced">
 </p>
 
 两只 SG90 舵机驱动平面五连杆定位笔尖，第三只舵机控制抬笔与落笔。公开源码选自课程提交包，包含 ESP32 运动控制核心、数字折线字形、工作区排版与离线单元测试。

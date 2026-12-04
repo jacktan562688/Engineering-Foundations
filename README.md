@@ -11,28 +11,28 @@
 <br>
 
 <a href="https://jacktan562688.github.io/Engineering-Foundations/">
-  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1400&color=2D6A4F&center=true&vCenter=true&width=680&height=36&lines=Five-Bar+Plotclock+%C2%B7+3D+Kinematics+%C2%B7+301+Verified+Poses;ESP32+MicroPython+LED+%C2%B7+30+ms+Debounce+%C2%B7+2.0s+%E2%86%94+0.5s;Chongqing+Weather+ETL+%C2%B7+365+Days+%C2%B7+52+Hot+Days+%C2%B7+6+Charts" alt="动态工程摘要" />
+  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1400&color=0055A4&center=true&vCenter=true&width=680&height=36&lines=Five-Bar+Plotclock+%C2%B7+3D+Kinematics+%C2%B7+301+Verified+Poses;ESP32+MicroPython+LED+%C2%B7+30+ms+Debounce+%C2%B7+2.0s+%E2%86%94+0.5s;Chongqing+Weather+ETL+%C2%B7+365+Days+%C2%B7+52+Hot+Days+%C2%B7+6+Charts" alt="动态工程摘要" />
 </a>
 
 <p>
   <a href="https://github.com/jacktan562688/Engineering-Foundations/actions/workflows/verify.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/jacktan562688/Engineering-Foundations/verify.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=d6ed92&label=CI%20Verify&color=15382e" alt="CI Verify">
+    <img src="https://img.shields.io/github/actions/workflow/status/jacktan562688/Engineering-Foundations/verify.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=ffffff&label=CI%20Verify&color=0055a4" alt="CI Verify">
   </a>
   <a href="https://jacktan562688.github.io/Engineering-Foundations/">
-    <img src="https://img.shields.io/website?url=https%3A%2F%2Fjacktan562688.github.io%2FEngineering-Foundations%2F&up_message=LIVE&down_message=CHECK&style=for-the-badge&logo=githubpages&logoColor=d6ed92&label=3D%20Portfolio&color=1f5140" alt="3D Portfolio">
+    <img src="https://img.shields.io/website?url=https%3A%2F%2Fjacktan562688.github.io%2FEngineering-Foundations%2F&up_message=LIVE&down_message=CHECK&style=for-the-badge&logo=githubpages&logoColor=ffffff&label=3D%20Portfolio&color=2b7bc8" alt="3D Portfolio">
   </a>
   <a href="https://github.com/jacktan562688/Engineering-Foundations/commits/main">
-    <img src="https://img.shields.io/github/last-commit/jacktan562688/Engineering-Foundations?style=for-the-badge&logo=git&logoColor=d6ed92&label=Updated&color=27483d" alt="Last Commit">
+    <img src="https://img.shields.io/github/last-commit/jacktan562688/Engineering-Foundations?style=for-the-badge&logo=git&logoColor=0055a4&label=Updated&labelColor=e5f1fc&color=4c97df" alt="Last Commit">
   </a>
-  <img src="https://img.shields.io/github/repo-size/jacktan562688/Engineering-Foundations?style=for-the-badge&label=Repo%20Size&color=31574b" alt="Repo Size">
+  <img src="https://img.shields.io/github/repo-size/jacktan562688/Engineering-Foundations?style=for-the-badge&label=Repo%20Size&labelColor=e5f1fc&color=6cb0ec" alt="Repo Size">
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/ESP32-182f28?style=flat-square&logo=espressif&logoColor=d6ed92" alt="ESP32">
-  <img src="https://img.shields.io/badge/MicroPython-182f28?style=flat-square&logo=micropython&logoColor=d6ed92" alt="MicroPython">
-  <img src="https://img.shields.io/badge/Python_3-182f28?style=flat-square&logo=python&logoColor=d6ed92" alt="Python 3">
-  <img src="https://img.shields.io/badge/Three.js-182f28?style=flat-square&logo=threedotjs&logoColor=d6ed92" alt="Three.js">
-  <img src="https://img.shields.io/badge/Pandas_%26_Matplotlib-182f28?style=flat-square&logo=pandas&logoColor=d6ed92" alt="Pandas and Matplotlib">
+  <img src="https://img.shields.io/badge/ESP32-e6f1fc?style=flat-square&logo=espressif&logoColor=0055a4" alt="ESP32">
+  <img src="https://img.shields.io/badge/MicroPython-e6f1fc?style=flat-square&logo=micropython&logoColor=0055a4" alt="MicroPython">
+  <img src="https://img.shields.io/badge/Python_3-e6f1fc?style=flat-square&logo=python&logoColor=0055a4" alt="Python 3">
+  <img src="https://img.shields.io/badge/Three.js-e6f1fc?style=flat-square&logo=threedotjs&logoColor=0055a4" alt="Three.js">
+  <img src="https://img.shields.io/badge/Pandas_%26_Matplotlib-e6f1fc?style=flat-square&logo=pandas&logoColor=0055a4" alt="Pandas and Matplotlib">
 </p>
 
 <p>
@@ -282,5 +282,5 @@ python -B projects/weather/run_all.py
 <br>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:15382e,100:245948&height=110&section=footer&text=Chongqing%20University%20%C2%B7%20Engineering%20Foundations&fontSize=17&fontColor=d6ed92&fontAlignY=72" alt="Footer Wave" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:b9dcfa,55:4e97db,100:0055a4&height=110&section=footer&text=Chongqing%20University%20%C2%B7%20Engineering%20Foundations&fontSize=17&fontColor=ffffff&fontAlignY=72" alt="Footer Wave" width="100%" />
 </p>
