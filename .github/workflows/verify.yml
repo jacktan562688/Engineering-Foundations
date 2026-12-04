@@ -17,12 +17,21 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run plotclock offline unit tests
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run plotclock offline unit tests (Python)
         run: python -B -m unittest discover -s projects/plotclock/firmware -v
+
+      - name: Run plotclock web studio tests (Node.js)
+        working-directory: docs/plotclock-studio
+        run: node --test test_hanzi_plain.cjs test_placement_ui.cjs
 
       - name: Check Python scripts syntax and repository assets
         run: |
-          python -B -m py_compile projects/weather/run_all.py projects/weather/code/clean.py projects/weather/code/analyze.py projects/weather/code/plot.py
+          python -B -m py_compile projects/weather/run_all.py projects/weather/code/clean.py projects/weather/code/analyze.py projects/weather/code/plot.py docs/plotclock-studio/server.py docs/plotclock-studio/wifi_bridge.py
           python -B -c "
           import pathlib, xml.etree.ElementTree as ET
           root = pathlib.Path('.')
@@ -31,9 +40,14 @@ jobs:
               'docs/index.html',
               'docs/showcase.css',
               'docs/interactive.js',
+              'docs/plotclock-studio/index.html',
+              'docs/plotclock-studio/标定.html',
               'docs/assets/readme-hero-light.svg',
               'docs/assets/readme-hero-dark.svg',
               'docs/assets/section-divider.svg',
+              'docs/assets/plotclock-studio-preview.jpg',
+              'docs/assets/plotclock-calibration-preview.jpg',
+              'projects/plotclock/WEB_CONTROL.md',
               'projects/weather/data/weather_raw.csv',
               'projects/weather/data/weather_clean.csv',
               'projects/weather/data/stats.csv',

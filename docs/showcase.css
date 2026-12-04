@@ -305,6 +305,42 @@ figcaption { padding: .7rem .95rem; color: var(--muted); font-size: .82rem; line
 .steps span { color: var(--muted); }
 .evidence { margin: .75rem 0 .6rem; color: var(--muted); font-size: .86rem; }
 
+/* Plotclock Web Studio Card */
+.studio-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(1.4rem, 3.8vw, 2.8rem);
+  align-items: center;
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+  border-radius: 14px;
+  border: 1px solid #a9ceee;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(231, 243, 255, 0.88) 100%);
+  box-shadow: var(--shadow-sm);
+}
+.studio-copy h3 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); margin-bottom: .65rem; color: var(--cqu-deep); }
+.studio-copy > p:not(.discipline) { color: var(--muted); font-size: .93rem; }
+.studio-features {
+  list-style: none;
+  margin: 1rem 0 1.2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+}
+.studio-features li {
+  padding: .62rem .78rem;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: .83rem;
+  line-height: 1.45;
+}
+.studio-features strong { display: block; color: var(--cqu-deep); margin-bottom: .15rem; }
+.studio-features span { color: var(--muted); }
+.studio-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem .85rem; }
+.studio-shot img { aspect-ratio: 3 / 2; object-fit: cover; object-position: top left; }
+
 /* LED Section + Airy Light-Blue Simulator */
 .led-story { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: clamp(1.5rem, 5vw, 3.8rem); align-items: center; }
 .story-copy h2 { margin-bottom: .85rem; }
@@ -443,7 +479,7 @@ code { font-family: "IBM Plex Mono", Consolas, monospace; }
 @media (max-width: 740px) {
   .shell { width: calc(100% - 32px); }
   .header-row { align-items: flex-start; flex-direction: column; padding: .7rem 0; gap: .55rem; }
-  .hero, .project-intro, .viewer, .clock-details, .led-story, .reproduce-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero, .project-intro, .viewer, .clock-details, .studio-showcase, .led-story, .reproduce-grid { grid-template-columns: minmax(0, 1fr); }
   .panel { border-left: 0; border-top: 1px solid #bad8f3; }
   .hero { gap: 1.3rem; }
   .project-intro { gap: .65rem; }
@@ -451,7 +487,7 @@ code { font-family: "IBM Plex Mono", Consolas, monospace; }
   .clock-photo img { aspect-ratio: 2 / 1.3; }
 }
 @media (max-width: 480px) {
-  .kpi-strip { grid-template-columns: minmax(0, 1fr); }
+  .kpi-strip, .studio-features { grid-template-columns: minmax(0, 1fr); }
   .timing-row { grid-template-columns: 2em 3.4em minmax(24px, 1fr) minmax(0, 8em); gap: .4rem; font-size: .76rem; }
   .steps li { grid-template-columns: 4.5em minmax(0, 1fr); font-size: .86rem; }
   .weather-facts > div { padding-inline: .75rem; }

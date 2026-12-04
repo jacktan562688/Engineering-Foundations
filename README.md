@@ -38,6 +38,8 @@
 <p>
   <a href="https://jacktan562688.github.io/Engineering-Foundations/"><strong>在线交互作品集 ↗</strong></a>
   &nbsp;·&nbsp;
+  <a href="https://jacktan562688.github.io/Engineering-Foundations/plotclock-studio/"><strong>写字钟网页控制台 ↗</strong></a>
+  &nbsp;·&nbsp;
   <a href="#-三大实践项目">三大实践项目</a>
   &nbsp;·&nbsp;
   <a href="#-工程全景与数据流">工程全景</a>
@@ -45,8 +47,6 @@
   <a href="#-图表与硬件速查">图表与实拍</a>
   &nbsp;·&nbsp;
   <a href="#-在本地复验">本地复验</a>
-  &nbsp;·&nbsp;
-  <a href="docs/index.html">离线页面文件</a>
 </p>
 
 </div>
@@ -74,13 +74,15 @@
       <p>两只 SG90 驱动平面五连杆定位笔尖，第三只舵机负责抬落笔。样机保留 Z 字与笑脸书写实拍，网页三维模型同步复现 <strong>301 个</strong>固件运动学姿态。</p>
       <ul>
         <li>轴距 <code>26 mm</code> · 主动臂 <code>35 mm</code></li>
-        <li>写字区 <code>74 × 47 mm</code></li>
-        <li>离线测试 <strong>8 / 8 通过</strong></li>
+        <li>配套 7 工作区 Web Serial 控制台 + 标定页</li>
+        <li>离线测试 <strong>8 Python + 2 Web 通过</strong></li>
       </ul>
       <p align="center">
-        <a href="https://jacktan562688.github.io/Engineering-Foundations/#mechanism"><code>3D 交互演示 ↗</code></a>
+        <a href="https://jacktan562688.github.io/Engineering-Foundations/#mechanism"><code>3D 模型 ↗</code></a>
         &nbsp;
-        <a href="projects/plotclock/"><code>源码与文档 →</code></a>
+        <a href="https://jacktan562688.github.io/Engineering-Foundations/plotclock-studio/"><code>网页控制台 ↗</code></a>
+        &nbsp;
+        <a href="projects/plotclock/WEB_CONTROL.md"><code>控制说明 →</code></a>
       </p>
     </td>
     <td width="33.3%" valign="top">
@@ -150,6 +152,7 @@ flowchart LR
   end
 
   P --> W["docs/index.html<br/>Three.js 3D · LED 仿真 · 6 图画廊"]
+  P --> S["docs/plotclock-studio/<br/>Web Serial 控制台 & 标定页"]
   L --> W
   V --> W
 ```
@@ -157,6 +160,27 @@ flowchart LR
 ---
 
 ## 🖼️ 图表与硬件速查
+
+<details open>
+<summary><strong>🖥️ 展开查看：写字小贱钟网页控制台（Plot Clock Studio）与位置标定页</strong></summary>
+<br>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://jacktan562688.github.io/Engineering-Foundations/plotclock-studio/">
+        <img src="docs/assets/plotclock-studio-preview.jpg" alt="小贱钟机械臂网页控制台主界面" width="100%">
+      </a>
+      <sub><strong>Plot Clock Studio ·</strong> 手动控制、时间书写、汉字工作台、自由画布与桌面伙伴（<a href="https://jacktan562688.github.io/Engineering-Foundations/plotclock-studio/">在线体验 ↗</a>）</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://jacktan562688.github.io/Engineering-Foundations/plotclock-studio/%E6%A0%87%E5%AE%9A.html">
+        <img src="docs/assets/plotclock-calibration-preview.jpg" alt="小贱钟舵机位置标定页" width="100%">
+      </a>
+      <sub><strong>位置标定页 ·</strong> 5 µs 步进微调与姿态记录（<a href="projects/plotclock/WEB_CONTROL.md">完整控制说明 →</a>）</sub>
+    </td>
+  </tr>
+</table>
+</details>
 
 <details>
 <summary><strong>📊 展开查看：重庆天气全套 6 张分析图（2 × 3 画廊）</strong></summary>
@@ -236,10 +260,11 @@ Engineering-Foundations/
 │   ├── plotclock-view.js          # Three.js 场景与 OrbitControls 控制
 │   ├── mechanism.js               # 301 个采样姿态播放与降级 SVG 联动
 │   ├── interactive.js             # LED 按键仿真、天气 6 图切换与命令复制
-│   ├── assets/                    # 双主题 README 矢量横幅、封面与 6 张天气图
+│   ├── plotclock-studio/          # 原版写字钟 Web Serial 控制台、标定页与 2 项网页测试
+│   ├── assets/                    # 双主题 README 矢量横幅、封面、控制台预览与 6 张天气图
 │   └── vendor/                    # 本地打包的 Three.js 与许可说明
 └── projects/
-    ├── plotclock/                 # 写字小贱钟固件（含 8 项 unittest）与实拍
+    ├── plotclock/                 # 写字小贱钟固件（8 项 unittest）、网页控制说明与实拍
     ├── led/                       # ESP32 MicroPython 按键调速程序与实拍
     └── weather/                   # 重庆天气原始/清洗 CSV、分析脚本与 6 张图
 ```
@@ -254,13 +279,14 @@ Engineering-Foundations/
 
 下载仓库后，直接用浏览器打开 [`docs/index.html`](docs/index.html) 即可离线体验完整展示页。以下命令均从仓库根目录运行：
 
-### 1. 写字钟运动控制（8 项离线测试）
+### 1. 写字钟运动控制与网页控制台（8 项 Python + 2 项 Web 测试）
 
 ```sh
 python -B -m unittest discover -s projects/plotclock/firmware -v
+cd docs/plotclock-studio && node --test test_hanzi_plain.cjs test_placement_ui.cjs
 ```
 
-覆盖字形排版、轨迹边界预检以及模拟 PWM 抬落笔顺序；网页中 Z 字轨迹的 301 个采样姿态与固件几何计算一致。
+覆盖字形排版、轨迹边界预检、模拟 PWM 抬落笔顺序，以及网页端汉字简洁单线与自动布局 UI 检查；本地启动串口控制网页可运行 `python -B docs/plotclock-studio/server.py`（详见 [网页控制说明](projects/plotclock/WEB_CONTROL.md)）。
 
 ### 2. 重庆天气分析（重跑统计与六图输出）
 

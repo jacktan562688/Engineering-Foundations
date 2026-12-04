@@ -2,6 +2,10 @@
   <a href="../../README.md">← 返回作品集首页</a>
   &nbsp;·&nbsp;
   <a href="https://jacktan562688.github.io/Engineering-Foundations/#mechanism">体验在线 3D 模型 ↗</a>
+  &nbsp;·&nbsp;
+  <a href="https://jacktan562688.github.io/Engineering-Foundations/plotclock-studio/">体验网页控制台 ↗</a>
+  &nbsp;·&nbsp;
+  <a href="WEB_CONTROL.md">网页控制使用说明</a>
 </p>
 
 # 写字小贱钟（Five-Bar Plotclock）
@@ -55,19 +59,47 @@ flowchart LR
 > [!NOTE]
 > 以上参数对应本台样机记录。程序采用开环位置控制，若更换舵机或重新装配，需复核零位、机械限位与笔尖下压力；连续时钟书写精度及整板有效范围尚待实物测量。
 
+## 🖥️ 网页控制台与使用文档
+
+课程提交包配套的 **Plot Clock Studio** 网页控制台源码已收录至 [`docs/plotclock-studio/`](../../docs/plotclock-studio/)，包含 7 大工作区（手动控制、时间书写、汉字工作台、灵感小站、自由画布、桌面伙伴、自动擦除）及舵机位置标定页，支持在浏览器中直接预览或通过 Web Serial 连接 ESP32 控制实机。
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://jacktan562688.github.io/Engineering-Foundations/plotclock-studio/">
+        <img src="../../docs/assets/plotclock-studio-preview.jpg" alt="小贱钟机械臂网页控制台主界面" width="100%">
+      </a>
+      <sub><a href="https://jacktan562688.github.io/Engineering-Foundations/plotclock-studio/">在线打开 Plot Clock Studio 控制台 ↗</a></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://jacktan562688.github.io/Engineering-Foundations/plotclock-studio/%E6%A0%87%E5%AE%9A.html">
+        <img src="../../docs/assets/plotclock-calibration-preview.jpg" alt="小贱钟舵机位置标定页" width="100%">
+      </a>
+      <sub><a href="https://jacktan562688.github.io/Engineering-Foundations/plotclock-studio/%E6%A0%87%E5%AE%9A.html">在线打开舵机位置标定页 ↗</a></sub>
+    </td>
+  </tr>
+</table>
+
+- 完整连接步骤、ESP32 刷机文件清单、无线模式与标定边界详见 **[写字小贱钟 · 网页控制与跨电脑使用说明](WEB_CONTROL.md)**。
+- 本地启动串口桥接服务：`python -B ../../docs/plotclock-studio/server.py`（打开 `http://127.0.0.1:8765/`）。
+
 ## 🧪 在电脑上复验
 
-进入 `firmware` 目录，使用 Python 3 执行：
+进入 `firmware` 目录，使用 Python 3 执行固件测试；也可在仓库根目录运行 2 项 Node.js 网页测试：
 
 ```sh
 cd firmware
 python -B -m unittest discover -v
 python -B -c "import clock_writer; clock_writer.preview()"
+# 复核网页控制台测试（在 docs/plotclock-studio 目录运行）：
+cd ../../../docs/plotclock-studio
+node --test test_hanzi_plain.cjs test_placement_ui.cjs
 ```
 
 - 第一条命令运行 **8 项离线测试**，覆盖排版缩放、轨迹边界拦截及模拟 PWM 抬落笔顺序；
-- 第二条命令输出当前时间及拆解后的笔画数量。
+- 第二条命令输出当前时间及拆解后的笔画数量；
+- 第三条命令运行 **2 项网页测试**，验证汉字简洁单线与自动布局界面。
 
 ## 来源说明
 
-固件取自课程提交版 ESP32 源码包，结构参考《BOX Plotclock 2021 安装调试说明》。本目录保留核心运动控制与测试；原提交包的桌面运行环境、无线控制页面及设备连接配置另存于课程原件。样机照片截自本项目实拍演示视频。
+固件与网页控制台均取自课程提交版 ESP32 源码包，结构参考《BOX Plotclock 2021 安装调试说明》。本目录保留核心运动控制、测试与网页控制使用说明；完整桌面便携 Python 运行环境另存于课程原件。样机照片截自本项目实拍演示视频。
